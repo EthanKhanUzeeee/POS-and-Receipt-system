@@ -18,8 +18,19 @@ class PosApp{
 			total += c.getSubtotal();
 		}
 		System.out.printf("TOTAL: PHP %.2f%n", total);
+
+		Payment payment = new CashPayment(500.00);
+		Payment payment2 = new GcashPayment("09171234567");
+		payment.pay(total);
+		payment2.pay(total);
 		
-		
+		System.out.println("Payment method: " + payment.getMethodName() + "\n" +
+				   "Change: PHP" + payment.pay(total));
+
+		System.out.println();
+
+		System.out.println("Payment method: " + payment2.getMethodName() + "\n" +
+				   "Change: PHP" + payment2.pay(total));
 		
 	}
 }
